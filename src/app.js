@@ -116,25 +116,114 @@ const rutas = {
 };
 // 1. Obtener TODOS los lugares
 app.get('/lugares', (req, res) => {
-    return res.json(lugares);
+    return res.status(200).json(lugares);
 });
 
 // 2. Obtener UN lugar concreto (ej: /lugares/Roma)
 app.get('/lugares/:lugar', (req, res) => {
     const lugar = req.params.lugar;
-    return res.json(lugares[lugar]);
+    return res.status(200)(lugares[lugar]);
 });
 
 // 3. Obtener TODAS las rutas
 app.get('/rutas', (req, res) => {
-    return res.json(rutas);
+    return res.status(200).json(rutas);
 });
 
 // 4. Obtener UNA ruta concreta (ej: /rutas/RutaRoma)
 app.get('/rutas/:ruta', (req, res) => {
     const ruta = req.params.ruta;
-    return res.json(rutas[ruta]);
+    return res.status(200).json(rutas[ruta]);
 });
+
+//5. Registrar una nueva ciudad
+app.post('/lugares', (req, res) => {
+    const name = req.body.name;
+    const country = req.body.country;
+    const continente = req.body.continente;
+    const description = req.body.description;
+    const populationValue = req.body.population;
+    const language = req.body.language;
+    const climate = req.body.climate;
+    const mejorEpocaParaVisitarla = req.body.mejorEpocaParaVisitarla;
+})
+//6. Registrar una nueva ruta
+app.post('/rutas', (req, res) => {
+    const name = req.body.name;
+    const RutaHistorica = req.body.RutaHisotrica;
+    const RutaCultural = req.body.RutaCultural;
+    const RutaNatural = req.body.RutaNatural;
+    const RutaGastronomica = req.body.RutaGastronomica;
+    const RutaComercial = req.body.RutaComercial;
+})
+//7. Borrar una ciudad
+app.delete('/lugares/:lugar', (req, res) => {
+    const name = req.params.lugar;
+    if (lugares[name] === undefined) {
+        return res.status(404).json({
+            error: 'No se ha podidio encontrar la ciuddad'
+        });
+    }
+    delete lugares[name];
+
+    return res.status(204).end();
+});
+//8. Borrar una ruta
+app.delete('/rutas/:ruta', (req, res) => {
+    const name = req.params.ruta;
+    if (rutas[name] === undefined) {
+        return res.status(404).json({
+            error: 'No se ha podidio encontrar la ruta'
+        });
+    }
+    delete rutas[name];
+
+    return res.status(204).end();
+});
+//9. Modificar una ciudad
+app.put('lugares/:lugar', (req, res) => {
+    const name = req.body.name;
+    const country = req.body.country;
+    const continente = req.body.continente;
+    const description = req.body.description;
+    const populationValue = req.body.population;
+    const language = req.body.language;
+    const climate = req.body.climate;
+    const mejorEpocaParaVisitarla = req.body.mejorEpocaParaVisitarla;
+
+    lugares[name] = {
+        name: name,
+        country: country,
+        continente: continente,
+        description: description,
+        populationValue: populationValue,
+        language: language,
+        climate: climate,
+        mejorEpoca: mejorEpocaParaVisitarla,
+    };
+
+    return res.status(200).json(lugares[name]);
+});
+//10. Modificar una ruta
+app.put('/rutas/:ruta', (req, res) => {
+    const name = req.body.name;
+    const RutaHistorica = req.body.RutaHisotrica;
+    const RutaCultural = req.body.RutaCultural;
+    const RutaNatural = req.body.RutaNatural;
+    const RutaGastronomica = req.body.RutaGastronomica;
+    const RutaComercial = req.body.RutaComercial;
+
+    rutas[name] = {
+        name: name,
+        RutaHistorica: RutaHistorica,
+        RutaCultural: RutaCultural,
+        RutaNatural: RutaNatural,
+        RutaGastronomica: RutaGastronomica,
+        RutaComercial: RutaComercial,
+    };
+
+    return res.status(200).json(rutas[name]);
+})
 
 app.listen(8080, () => {
     console.log('Iniciando el backend en el puerto 8080');
