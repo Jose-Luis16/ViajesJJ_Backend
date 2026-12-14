@@ -117,23 +117,47 @@ const rutas = {
 // 1. Obtener TODOS los lugares
 app.get('/lugares', (req, res) => {
     return res.status(200).json(lugares);
+
+    if (lugares[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ciudad'
+        });
+    }
 });
 
 // 2. Obtener UN lugar concreto (ej: /lugares/Roma)
 app.get('/lugares/:lugar', (req, res) => {
     const lugar = req.params.lugar;
     return res.status(200)(lugares[lugar]);
+
+    if (lugares[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ciudad'
+        });
+    }
 });
 
 // 3. Obtener TODAS las rutas
 app.get('/rutas', (req, res) => {
     return res.status(200).json(rutas);
+
+    if (rutas[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ruta'
+        });
+    }
 });
 
 // 4. Obtener UNA ruta concreta (ej: /rutas/RutaRoma)
 app.get('/rutas/:ruta', (req, res) => {
     const ruta = req.params.ruta;
     return res.status(200).json(rutas[ruta]);
+
+    if (rutas[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ruta'
+        });
+    }
 });
 
 //5. Registrar una nueva ciudad
@@ -146,7 +170,13 @@ app.post('/lugares', (req, res) => {
     const language = req.body.language;
     const climate = req.body.climate;
     const mejorEpocaParaVisitarla = req.body.mejorEpocaParaVisitarla;
-})
+
+    if (lugares[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido añadir la ciudad'
+        });
+    }
+});
 //6. Registrar una nueva ruta
 app.post('/rutas', (req, res) => {
     const name = req.body.name;
@@ -155,7 +185,13 @@ app.post('/rutas', (req, res) => {
     const RutaNatural = req.body.RutaNatural;
     const RutaGastronomica = req.body.RutaGastronomica;
     const RutaComercial = req.body.RutaComercial;
-})
+
+    if (rutas[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ruta'
+        });
+    }
+});
 //7. Borrar una ciudad
 app.delete('/lugares/:lugar', (req, res) => {
     const name = req.params.lugar;
@@ -167,6 +203,12 @@ app.delete('/lugares/:lugar', (req, res) => {
     delete lugares[name];
 
     return res.status(204).end();
+
+    if (lugares[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido borrar la ciudad'
+        });
+    }
 });
 //8. Borrar una ruta
 app.delete('/rutas/:ruta', (req, res) => {
@@ -179,6 +221,12 @@ app.delete('/rutas/:ruta', (req, res) => {
     delete rutas[name];
 
     return res.status(204).end();
+
+    if (rutas[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido borrar la ruta'
+        });
+    }
 });
 //9. Modificar una ciudad
 app.put('lugares/:lugar', (req, res) => {
@@ -203,6 +251,13 @@ app.put('lugares/:lugar', (req, res) => {
     };
 
     return res.status(200).json(lugares[name]);
+
+    if (lugares[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido modificar la ciudad'
+        });
+    }
+
 });
 //10. Modificar una ruta
 app.put('/rutas/:ruta', (req, res) => {
@@ -223,7 +278,14 @@ app.put('/rutas/:ruta', (req, res) => {
     };
 
     return res.status(200).json(rutas[name]);
-})
+
+    if (rutas[name] === undefiend) {
+        return res.status(404).json({
+            error: 'No se ha podido encontrar la ruta'
+        });
+    }
+
+});
 
 app.listen(8080, () => {
     console.log('Iniciando el backend en el puerto 8080');
