@@ -2,7 +2,7 @@ import express from 'express';
 const citiesRouter = express.Router();
 
 import {getLuagres, getLugar, getRutas, getRuta, postLugar, postRuta, deletelugar, deleteRuta}
-from '../controller/cities.js';
+    from '../controller/cities.js';
 
 citiesRouter.get('/lugares', getLuagres);
 citiesRouter.get('/lugares/:id', getLugar);
